@@ -44,7 +44,7 @@
     (dosync
       (swap! restart-counter inc)
      (let [find-path (fn [route-map from to]
-                       (loop [queue #{[0 from]}
+                       (loop [queue (sorted-set [0 from])
                               prices {from 0}
                               parents {}]
                          (let [[current-price current-city] (first queue)]
